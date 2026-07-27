@@ -1,0 +1,63 @@
+USE TechBook;
+create table Clientes (
+    ID_Cliente int auto_increment primary key,
+    NomeCompleto varchar(100) not null,
+    Email varchar(100),
+    Telefone varchar(20)
+);
+create table Editoras (
+    ID_Editora int auto_increment primary key,
+    NomeFantasia varchar(100) not null,
+    Telefone varchar(20),
+    EmailContato varchar(100)
+);
+create table Autores (
+    ID_Autor int auto_increment primary key,
+    NomeCompleto varchar(100) not null,
+    Nacionalidade varchar(50)
+);
+create table Livros (
+    ID_Livro int auto_increment primary key,
+    ISBN varchar(13),
+    Titulo varchar(100) not null,
+    AnodePublicação date,
+    Preco decimal(10,2),
+    Categoria varchar(100),
+    ID_Editora int,
+    constraint FK_Livro_Editora
+        foreign key (ID_Editora)
+        references Editoras(ID_Editora)
+);
+create table Pedidos (
+    ID_Pedido int auto_increment primary key,
+    ValorTotal decimal(10,2),
+    DataEmissao date,
+    ID_Cliente int,
+    constraint FK_Pedido_Cliente
+		foreign key (ID_Cliente)
+        references Clientes(ID_Cliente)
+);
+create table Contem (
+    ID_Pedido int,
+    ID_Livro int,
+    Quantidade int not null,
+    primary key (ID_Pedido, ID_Livro),
+    constraint FK_Contem_Pedido
+        foreign key (ID_Pedido)
+        references Pedidos(ID_Pedido),
+    constraint FK_Contem_Livro
+        foreign key (ID_Livro)
+        references Livros(ID_Livro)
+);
+create table Escreve (
+    ID_Autor int,
+    ID_Livro int,
+    primary key (ID_Autor, ID_Livro),
+    constraint FK_Escreve_Autor
+        foreign key (ID_Autor)
+        references Autores(ID_Autor),
+    constraint FK_Escreve_Livro
+        foreign key (ID_Livro)
+        references Livros(ID_Livro)
+);
+show tables;
